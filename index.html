@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TinyBloom | Premium Kids Boutique</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* 1. PROFESSIONAL BABY PINK & SKY BLUE COMBINATION (Rich Pastel Balanced System) */
+        :root {
+            --boutique-bg: #f4f8fb;       /* Soft Premium Sky Blue Tint Off-White */
+            --panel-white: #ffffff;       /* Clean foreground elements */
+            --text-charcoal: #2c3e50;     /* Deep slate charcoal text */
+            --text-muted: #627586;        /* Balanced tone text */
+            --accent-pink: #f1a7b4;       /* Rich Professional Baby Pink */
+            --accent-blue: #5baed6;       /* Radiant Sky Blue Accent */
+            --border-line: rgba(91, 174, 214, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        /* CRITICAL MOBILE SHAKE FIX: Dynamic layout bounds completely locked */
+        html, body {
+            background-color: var(--boutique-bg);
+            color: var(--text-charcoal);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden; /* Stops mobile layout from vibrating/shaking horizontally */
+            width: 100%;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* 2. STICKY STABLE NAVIGATION BAR */
+        .premium-navbar {
+            background-color: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 2px solid var(--border-line);
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 75px;
+        }
+
+        .brand-logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-charcoal);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+        .brand-logo span {
+            color: var(--accent-pink);
+        }
+
+        .nav-links-hub {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .nav-anchor {
+            color: var(--text-charcoal);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            opacity: 0.9;
+            transition: color 0.3s ease;
+        }
+
+        .nav-anchor:hover {
+            color: var(--accent-blue);
+        }
+
+        .cart-indicator-box {
+            color: var(--text-charcoal);
+            position: relative;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .cart-count-badge {
+            background-color: var(--accent-pink);
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 10px;
+            position: absolute;
+            top: -10px;
+            right: -12px;
+            transition: transform 0.2s ease;
+        }
+
+        /* Mobile Hamburger Button Layout Blueprint */
+        .burger-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            z-index: 3000;
+            padding: 8px;
+        }
+
+        .burger-menu-btn span {
+            width: 24px;
+            height: 3px;
+            background-color: var(--text-charcoal);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* 3. IMAGERY CAROUSEL SECTION */
+        .hero-carousel-viewport {
+            width: 100%;
+            height: 520px;
+            position: relative;
+            overflow: hidden; /* Added to keep slider view bound inside screen tracking box */
+            background: linear-gradient(135deg, #eef5f9 0%, #fceef1 100%);
+        }
+
+        .slider-track-wrapper {
+            display: flex;
+            width: 300%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .slide-panel-frame {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .slide-panel-frame img {
+            position: absolute;
+            right: 5%;
+            width: 45%;
+            height: 85%;
+            object-fit: contain;
+            z-index: 5;
+        }
+
+        .slide-panel-frame::after {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background: linear-gradient(90deg, rgba(244,248,251,0.95) 40%, transparent 100%);
+            z-index: 2;
+        }
+
+        .slide-text-container {
+            position: relative;
+            z-index: 10;
+            padding-left: 8%;
+            max-width: 650px;
+        }
+
+        .slide-text-container h2 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--text-charcoal);
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .slide-text-container h2 span {
+            color: var(--accent-blue);
+        }
+
+        .slide-text-container p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .btn-boutique-action {
+            background-color: var(--text-charcoal);
+            color: white;
+            border: none;
+            padding: 14px 36px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.2s ease;
+        }
+
+        .btn-boutique-action:hover {
+            background-color: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
+        .arrow-nav-trigger {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            border: 1px solid var(--border-line);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.2s ease;
+        }
+        .arrow-nav-trigger:hover {
+            background-color: var(--accent-blue);
+            color: white;
+            border-color: var(--accent-blue);
+        }
+        .arrow-left { left: 24px; }
+        .arrow-right { right: 24px; }
+
+        /* 4. CURATED COMPONENT GRID */
+        .section-block-layout {
+            padding: 90px 0;
+        }
+
+        .section-headline-header {
+            font-size: 2.2rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-subheadline {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .boutique-products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 35px;
+        }
+
+        .luxury-product-card {
+            background-color: var(--panel-white);
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border-line);
+            box-shadow: 0 4px 20px rgba(91, 174, 214, 0.04);
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease;
+        }
+
+        .luxury-product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(91, 174, 214, 0.12);
+            border-color: var(--accent-pink);
+        }
+
+        .card-visual-wrapper {
+            height: 280px;
+            background: linear-gradient(180deg, #f7fbfd 0%, #fffbfb 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .card-visual-wrapper img {
+            max-height: 80%;
+            max-width: 80%;
+            object-fit: contain;
+            transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .luxury-product-card:hover .card-visual-wrapper img {
+            transform: scale(1.06);
+        }
+
+        .tag-overlay-badge {
+            position: absolute;
+            top: 16px; left: 16px;
+            background-color: var(--panel-white);
+            padding: 6px 14px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .item-main-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.2px;
+        }
+
+        .item-meta-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+
+        .card-footer-action-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid var(--boutique-bg);
+        }
+
+        .item-price-tag {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text-charcoal);
+        }
+
+        .btn-bag-add {
+            background-color: transparent;
+            color: var(--text-charcoal);
+            border: 2px solid var(--text-charcoal);
+            padding: 10px 22px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .luxury-product-card:hover .btn-bag-add {
+            background-color: var(--accent-blue);
+            color: white;
+            border-color: var(--accent-blue);
+        }
+
+        /* 5. USER OPINION PANEL */
+        .feedback-surface-panel {
+            background-color: var(--panel-white);
+            border-radius: 24px;
+            padding: 48px;
+            border: 1px solid var(--border-line);
+            max-width: 750px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+
+        .form-group-block {
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group-block label {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-charcoal);
+        }
+
+        .input-boutique-node {
+            background-color: var(--boutique-bg);
+            border: 2px solid transparent;
+            color: var(--text-charcoal);
+            padding: 16px;
+            font-size: 1rem;
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .input-boutique-node:focus {
+            border-color: var(--accent-blue);
+            background-color: var(--panel-white);
+            box-shadow: 0 0 0 4px rgba(91, 174, 214, 0.15);
+        }
+
+        /* 6. MATRIX FOOTER SYSTEM */
+        .matrix-footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 45px;
+            background-color: var(--panel-white);
+            padding: 60px 48px;
+            border-radius: 24px;
+            border: 1px solid var(--border-line);
+        }
+
+        .column-node h3 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            color: var(--text-charcoal);
+        }
+
+        .column-node p, .column-node a {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            text-decoration: none;
+            display: block;
+            font-weight: 500;
+        }
+
+        .column-node a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* 7. SCREEN MEDIA RESPONSIVE TARGET LAYOUT TRACKS */
+        @media (max-width: 992px) {
+            .nav-wrapper {
+                padding: 0 16px;
+            }
+
+            .burger-menu-btn {
+                display: flex; /* Mobile visual grid trigger layer activated */
+                align-items: center;
+                justify-content: center;
+            }
+
+            .nav-links-hub {
+                position: fixed;
+                top: 75px;
+                right: -100%; /* Default hidden position */
+                width: 290px;
+                height: calc(100vh - 75px);
+                background-color: var(--panel-white);
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0;
+                padding: 30px;
+                box-shadow: -15px 0 40px rgba(44, 62, 80, 0.08);
+                transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                z-index: 2500;
+            }
+
+            /* FIX: Added !important layer to override default inline offsets */
+            .nav-links-hub.drawer-active {
+                right: 0 !important; 
+            }
+
+            .nav-links-hub li {
+                width: 100%;
+                border-bottom: 1px solid var(--boutique-bg);
+            }
+
+            .nav-anchor {
+                display: block;
+                padding: 20px 0;
+                font-size: 1.1rem;
+                width: 100%;
+            }
+
+            .cart-indicator-box { 
+                margin-top: 25px; 
+                padding-left: 4px;
+            }
+
+            /* Burger lines click animation visual triggers */
+            .burger-menu-btn.toggle-active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+            .burger-menu-btn.toggle-active span:nth-child(2) { opacity: 0; }
+            .burger-menu-btn.toggle-active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+            .hero-carousel-viewport { height: 380px; }
+            .slide-panel-frame img { display: none; } /* Drops image overlap clutter on small device screens */
+            .slide-text-container { padding: 0 24px; text-align: center; max-width: 100%; }
+            .slide-text-container h2 { font-size: 2.2rem; }
+            .boutique-products-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="premium-navbar">
+        <div class="container nav-wrapper">
+            <a href="#home" class="brand-logo">Tiny<span>Bloom.</span></a>
+            
+            <ul class="nav-links-hub" id="masterMenuDrawer">
+                <li><a href="#home" class="nav-anchor">Home</a></li>
+                <li><a href="#boutique-collection" class="nav-anchor">Collection</a></li>
+                <li><a href="#opinion-box" class="nav-anchor">Feedback</a></li>
+                <li><a href="#footer-matrix" class="nav-anchor">Contact</a></li>
+                <li>
+                    <a href="#cart" class="cart-indicator-box">
+                        <i class="fa-solid fa-bag-shopping fa-lg"></i>
+                        <span class="cart-count-badge" id="globalCartCounter">0</span>
+                    </a>
+                </li>
+            </ul>
+
+            <button class="burger-menu-btn" id="burgerActionNode" aria-label="Toggle Menu Drawer">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <section id="home" class="hero-carousel-viewport">
+        <button class="arrow-nav-trigger arrow-left" id="carouselLeftTrigger"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="arrow-nav-trigger arrow-right" id="carouselRightTrigger"><i class="fa-solid fa-chevron-right"></i></button>
+
+        <div class="slider-track-wrapper" id="carouselTrackMaster">
+            
+            <div class="slide-panel-frame">
+                <img src="https://images.unsplash.com/photo-1622290319146-7b63df48a635?w=600&auto=format&fit=crop&q=80" alt="Premium Kids Linen Wear">
+                <div class="slide-text-container">
+                    <h2>Pure Organic Linen.<br><span>Soft on Skin.</span></h2>
+                    <p>French-inspired sustainable couture for toddlers up to 6 years.</p>
+                    <a href="#boutique-collection" class="btn-boutique-action">Shop Summer Collection</a>
+                </div>
+            </div>
+
+            <div class="slide-panel-frame">
+                <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=600&auto=format&fit=crop&q=80" alt="Nordic Handcrafted Toys">
+                <div class="slide-text-container">
+                    <h2>Handcrafted Nordic<br><span>Wooden Toys.</span></h2>
+                    <p>Non-toxic natural pigments built for imaginative open-ended learning.</p>
+                    <a href="#boutique-collection" class="btn-boutique-action">Explore Toys</a>
+                </div>
+            </div>
+
+            <div class="slide-panel-frame">
+                <img src="https://images.unsplash.com/photo-1515488042361-404e9250afef?w=600&auto=format&fit=crop&q=80" alt="Premium Nursery Gear">
+                <div class="slide-text-container">
+                    <h2>Minimalist Nursery<br><span>Ecosystems.</span></h2>
+                    <p>Ergonomic aesthetics creating calming safe sanctuaries for newborn babies.</p>
+                    <a href="#boutique-collection" class="btn-boutique-action">View Nursery Gear</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="boutique-collection" class="container section-block-layout">
+        <h2 class="section-headline-header">The Curated Curations</h2>
+        <p class="section-subheadline">Everyday luxury essentials designed with structural minimalism.</p>
+        
+        <div class="boutique-products-grid">
+            
+            <div class="luxury-product-card">
+                <div class="card-visual-wrapper">
+                    <span class="tag-overlay-badge" style="color: #c96879; background-color: rgba(252,238,241,0.95);">Organic Cotton</span>
+                    <img src="https://images.unsplash.com/photo-1622290319146-7b63df48a635?w=500&auto=format&fit=crop&q=60" alt="Linen Romper">
+                </div>
+                <h3 class="item-main-title">Atelier Linen Romper</h3>
+                <p class="item-meta-desc">Breathable luxury weaving featuring smooth adjustments buttons structural shell detailing tabs.</p>
+                <div class="card-footer-action-row">
+                    <span class="item-price-tag">$72.00</span>
+                    <button class="btn-bag-add productAddActionBtn">Add To Bag</button>
+                </div>
+            </div>
+
+            <div class="luxury-product-card">
+                <div class="card-visual-wrapper">
+                    <span class="tag-overlay-badge" style="color: #2b7da5; background-color: rgba(238,245,249,0.95);">Nordic Toy</span>
+                    <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=500&auto=format&fit=crop&q=60" alt="Pastel Stackers">
+                </div>
+                <h3 class="item-main-title">Pastel Wooden Stacking Arch</h3>
+                <p class="item-meta-desc">Solid maple timber nodes coated with water-based organic matte color preservation stains.</p>
+                <div class="card-footer-action-row">
+                    <span class="item-price-tag">$48.00</span>
+                    <button class="btn-bag-add productAddActionBtn">Add To Bag</button>
+                </div>
+            </div>
+
+            <div class="luxury-product-card">
+                <div class="card-visual-wrapper">
+                    <span class="tag-overlay-badge" style="color: #c96879; background-color: rgba(252,238,241,0.95);">Newborn Care</span>
+                    <img src="https://images.unsplash.com/photo-1515488042361-404e9250afef?w=500&auto=format&fit=crop&q=60" alt="Knit Blanket">
+                </div>
+                <h3 class="item-main-title">Cashmere Knit Crib Blanket</h3>
+                <p class="item-meta-desc">Ultra-soft high density weaving profile guaranteeing optimal thermal regulation variables loop.</p>
+                <div class="card-footer-action-row">
+                    <span class="item-price-tag">$110.00</span>
+                    <button class="btn-bag-add productAddActionBtn">Add To Bag</button>
+                </div>
+            </div>
+
+            <div class="luxury-product-card">
+                <div class="card-visual-wrapper">
+                    <span class="tag-overlay-badge" style="color: #2b7da5; background-color: rgba(238,245,249,0.95);">Footwear</span>
+                    <img src="https://images.unsplash.com/photo-1597176116047-9782433189d5?w=500&auto=format&fit=crop&q=60" alt="Leather Shoes">
+                </div>
+                <h3 class="item-main-title">Soft-Sole Suede Pre-Walkers</h3>
+                <p class="item-meta-desc">Ergonomic flexible real leather matching toddler developmental milestones parameters setup.</p>
+                <div class="card-footer-action-row">
+                    <span class="item-price-tag">$54.00</span>
+                    <button class="btn-bag-add productAddActionBtn">Add To Bag</button>
+                </div>
+            </div>
+
+            <div class="luxury-product-card">
+                <div class="card-visual-wrapper">
+                    <span class="tag-overlay-badge" style="color: #c96879; background-color: rgba(252,238,241,0.95);">Nursery Gear</span>
+                    <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=500&auto=format&fit=crop&q=60" alt="Rattan Bassinet">
+                </div>
+                <h3 class="item-main-title">Handwoven Rattan Bassinet</h3>
+                <p class="item-meta-desc">Aviation security structural standard cane framing structures offering timeless aesthetic look.</p>
+                <div class="card-footer-action-row">
+                    <span class="item-price-tag">$320.00</span>
+                    <button class="btn-bag-add productAddActionBtn">Add To Bag</button>
+                </div>
+            </div>
+
+            <div class="luxury-product-card">
+                <div class="card-visual-wrapper">
+                    <span class="tag-overlay-badge" style="color: #2b7da5; background-color: rgba(238,245,249,0.95);">Nourishment</span>
+                    <img src="https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?w=500&auto=format&fit=crop&q=60" alt="Silicone Feed Set">
+                </div>
+                <h3 class="item-main-title">Premium Silicone Weaning Set</h3>
+                <p class="item-meta-desc">Food-grade BPA-free suction plate interface modules matching high dish-washer safety guidelines.</p>
+                <div class="card-footer-action-row">
+                    <span class="item-price-tag">$42.00</span>
+                    <button class="btn-bag-add productAddActionBtn">Add To Bag</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="opinion-box" class="container section-block-layout" style="border-top: 1px solid var(--border-line);">
+        <h2 class="section-headline-header">Boutique Guest Relations</h2>
+        <p class="section-subheadline">Share your user journey validation insights directly into our optimization nodes.</p>
+        
+        <div class="feedback-surface-panel">
+            <form onsubmit="event.preventDefault(); alert('Boutique Feedback logged successfully!');">
+                <div class="form-group-block">
+                    <label for="clientNameInput">Guardian Full Name</label>
+                    <input type="text" id="clientNameInput" class="input-boutique-node" placeholder="E.g., Priya Kumar" required>
+                </div>
+                <div class="form-group-block">
+                    <label for="clientEmailInput">Verified Communication Mail</label>
+                    <input type="email" id="clientEmailInput" class="input-boutique-node" placeholder="name@domain.com" required>
+                </div>
+                <div class="form-group-block">
+                    <label for="clientMessageInput">Detailed Experience Logging</label>
+                    <textarea id="clientMessageInput" class="input-boutique-node" rows="5" placeholder="Share structural thoughts regarding garment textures, order routing processes..." required></textarea>
+                </div>
+                <button type="submit" class="btn-boutique-action" style="width: 100%; padding: 16px; border-radius: 12px; margin-top: 10px;">Submit Matrix Evaluation</button>
+            </form>
+        </div>
+    </section>
+
+    <footer id="footer-matrix" class="container section-block-layout" style="margin-bottom: 60px;">
+        <div class="matrix-footer-grid">
+            <div class="column-node">
+                <h3>The Boutique House</h3>
+                <p>TinyBloom International House</p>
+                <p>Khader Nawaz Khan Road, Nungambakkam</p>
+                <p>Chennai, Tamil Nadu, India</p>
+            </div>
+            <div class="column-node">
+                <h3>Direct Assistance</h3>
+                <a href="mailto:concierge@tinybloom.com"><i class="fa-solid fa-envelope me-2"></i> concierge@tinybloom.com</a>
+                <a href="tel:+914498765432"><i class="fa-solid fa-phone me-2"></i> +91 44 9876 5432</a>
+                <a href="#"><i class="fa-solid fa-clock me-2"></i> Mon - Sat: 10:00 AM - 8:00 PM</a>
+            </div>
+            <div class="column-node">
+                <h3>Global Operations</h3>
+                <a href="#">Shipping & Export Protocol</a>
+                <a href="#">Organic Fabric Certification Details</a>
+                <a href="#">Boutique Exchange Safeguards</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- 1. MOBILE MENU BACKDROP TOGGLE MECHANISM (FIXED) ---
+        const burgerTrigger = document.getElementById('burgerActionNode');
+        const navigationLinksList = document.getElementById('masterMenuDrawer');
+
+        burgerTrigger.addEventListener('click', (e) => {
+            e.stopPropagation(); // Prevents instant closing bubble trigger
+            navigationLinksList.classList.toggle('drawer-active');
+            burgerTrigger.classList.toggle('toggle-active');
+        });
+
+        // Close panel drawer when links inside targeted
+        document.querySelectorAll('.nav-anchor').forEach(anchorLink => {
+            anchorLink.addEventListener('click', () => {
+                navigationLinksList.classList.remove('drawer-active');
+                burgerTrigger.classList.remove('toggle-active');
+            });
+        });
+
+        // Outside drawer auto-close logic tracker
+        document.addEventListener('click', (e) => {
+            if(!navigationLinksList.contains(e.target) && !burgerTrigger.contains(e.target)) {
+                navigationLinksList.classList.remove('drawer-active');
+                burgerTrigger.classList.remove('toggle-active');
+            }
+        });
+
+
+        // --- 2. HIGH SPEED CAROUSEL ENGINE ---
+        const trackTrackNode = document.getElementById('carouselTrackMaster');
+        const leftArrowBtn = document.getElementById('carouselLeftTrigger');
+        const rightArrowBtn = document.getElementById('carouselRightTrigger');
+
+        let dynamicSlidePointerIndex = 0;
+        const totalAvalaibleSlides = 3;
+
+        function applyTransformShift() {
+            const computeShiftPercentage = dynamicSlidePointerIndex * -33.33333;
+            trackTrackNode.style.transform = `translateX(${computeShiftPercentage}%)`;
+        }
+
+        rightArrowBtn.addEventListener('click', () => {
+            if(dynamicSlidePointerIndex < totalAvalaibleSlides - 1) {
+                dynamicSlidePointerIndex++;
+            } else {
+                dynamicSlidePointerIndex = 0;
+            }
+            applyTransformShift();
+        });
+
+        leftArrowBtn.addEventListener('click', () => {
+            if(dynamicSlidePointerIndex > 0) {
+                dynamicSlidePointerIndex--;
+            } else {
+                dynamicSlidePointerIndex = totalAvalaibleSlides - 1;
+            }
+            applyTransformShift();
+        });
+
+        setInterval(() => {
+            rightArrowBtn.click();
+        }, 6000);
+
+
+        // --- 3. GLOBAL CART DATA INCREMENTAL ACTIONS TRACKER ---
+        let operationalCartCounter = 0;
+        const globalCountBadgeNode = document.getElementById('globalCartCounter');
+
+        document.querySelectorAll('.productAddActionBtn').forEach(actionButton => {
+            actionButton.addEventListener('click', () => {
+                operationalCartCounter++;
+                globalCountBadgeNode.textContent = operationalCartCounter;
+                
+                globalCountBadgeNode.style.transform = 'scale(1.35)';
+                setTimeout(() => {
+                    globalCountBadgeNode.style.transform = 'scale(1)';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>
